@@ -1,0 +1,1253 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+* { box-sizing: border-box; }
+
+body { margin: 0px; min-height: 100vh; background: radial-gradient(circle at 50% 35%, rgb(36, 36, 36) 0px, rgb(11, 11, 12) 45%, rgb(5, 5, 6) 100%); font-family: Inter, system-ui, Arial; color: rgb(238, 238, 238); display: grid; place-items: center; overflow: hidden; }
+
+.panel { width: min(92vw, 760px); aspect-ratio: 1 / 1; max-height: 92vh; display: flex; position: relative; border: 1px solid rgb(61, 61, 63); border-radius: 28px; overflow: hidden; background: linear-gradient(145deg, rgb(25, 25, 27), rgb(11, 11, 12)); box-shadow: rgb(0, 0, 0) 0px 30px 90px, rgb(85, 85, 85) 0px 1px inset; backdrop-filter: blur(18px); }
+
+.side { width: 27%; padding: 22px 14px; background: linear-gradient(rgb(24, 24, 25), rgb(11, 11, 12)); border-right: 1px solid rgb(51, 51, 51); display: flex; flex-direction: column; gap: 10px; }
+
+.logo { padding: 12px 8px 24px; text-align: center; }
+
+.logo b { font-size: 22px; letter-spacing: 2px; }
+
+.logo span { display: block; color: rgb(119, 119, 119); font-size: 10px; letter-spacing: 3px; margin-top: 5px; }
+
+.tab { border: 1px solid transparent; background: rgb(17, 17, 17); color: rgb(136, 136, 136); border-radius: 14px; padding: 15px 10px; text-align: left; cursor: pointer; transition: 0.25s; font-weight: 700; }
+
+.tab:hover { color: rgb(221, 221, 221); background: rgb(26, 26, 27); }
+
+.tab.active { color: rgb(255, 255, 255); border-color: rgb(85, 85, 85); background: linear-gradient(135deg, rgb(41, 41, 43), rgb(18, 18, 20)); box-shadow: rgb(0, 0, 0) 0px 0px 20px inset; }
+
+.main { flex: 1 1 0%; padding: 28px; display: flex; flex-direction: column; min-width: 0px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+
+.top h1 { font-size: 24px; margin: 0px; }
+
+.status { font-size: 11px; color: rgb(170, 170, 170); border: 1px solid rgb(59, 59, 61); padding: 7px 10px; border-radius: 20px; }
+
+.status i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: rgb(187, 187, 187); margin-right: 6px; box-shadow: rgb(255, 255, 255) 0px 0px 10px; }
+
+.content { display: none; animation: 0.3s ease 0s 1 normal none running in; }
+
+.content.active { display: block; }
+
+@keyframes in { 
+  0% { opacity: 0; transform: translateY(7px); }
+  100% { opacity: 1; transform: none; }
+}
+
+.card { background: linear-gradient(145deg, rgb(29, 29, 31), rgb(16, 16, 17)); border: 1px solid rgb(52, 52, 54); border-radius: 18px; padding: 17px; margin-bottom: 12px; box-shadow: rgb(69, 69, 71) 0px 1px inset, rgba(0, 0, 0, 0.333) 0px 12px 28px; }
+
+.row { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+
+.title { font-weight: 800; }
+
+.desc { font-size: 11px; color: rgb(119, 119, 119); margin-top: 5px; }
+
+.switch { width: 46px; height: 25px; border-radius: 20px; background: rgb(41, 41, 43); border: 1px solid rgb(85, 85, 85); padding: 3px; cursor: pointer; }
+
+.switch span { display: block; width: 17px; height: 17px; border-radius: 50%; background: rgb(119, 119, 119); transition: 0.25s; }
+
+.switch.on { background: rgb(221, 221, 221); }
+
+.switch.on span { background: rgb(17, 17, 17); transform: translateX(19px); }
+
+.range { width: 100%; height: 30px; margin: 12px 0px 2px; padding: 0px; appearance: none; background: transparent; accent-color: transparent; cursor: ew-resize; outline: none; touch-action: pan-y; display: block; }
+
+.range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.38) 52%, rgba(255, 255, 255, 0.1)); box-shadow: rgba(255, 255, 255, 0.13) 0px 0px 10px, rgba(255, 255, 255, 0.08) 0px 0px 5px inset; }
+
+.range::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; border: 0px; background: transparent; box-shadow: none; }
+
+.range:focus-visible::-webkit-slider-runnable-track { box-shadow: rgba(255, 255, 255, 0.24) 0px 0px 14px, rgba(255, 255, 255, 0.08) 0px 0px 5px inset; }
+
+.range:active::-webkit-slider-runnable-track { box-shadow: rgba(255, 255, 255, 0.3) 0px 0px 18px, rgba(255, 255, 255, 0.1) 0px 0px 6px inset; }
+
+.value { font-size: 12px; color: rgb(170, 170, 170); }
+
+.launch { width: 100%; padding: 16px; border-radius: 15px; border: 1px solid rgb(102, 102, 102); background: linear-gradient(145deg, rgb(222, 222, 222), rgb(133, 133, 133)); color: rgb(8, 8, 8); font-weight: 900; cursor: pointer; margin-top: 8px; box-shadow: rgba(0, 0, 0, 0.533) 0px 8px 25px; }
+
+.launch:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+.note { font-size: 10px; color: rgb(102, 102, 102); text-align: center; margin-top: auto; padding-top: 10px; }
+
+html { width: 100%; min-height: 100%; height: 100%; overflow: hidden; touch-action: pan-x pan-y; text-size-adjust: 100%; background: rgb(5, 5, 6) !important; }
+
+body { width: 100%; height: 100%; min-height: 100dvh; overflow: hidden; touch-action: pan-x pan-y; user-select: none; background: radial-gradient(circle at 50% 35%, rgb(36, 36, 36) 0px, rgb(11, 11, 12) 45%, rgb(5, 5, 6) 100%) !important; }
+
+html::before { content: ""; position: fixed; inset: 0px; z-index: -9999; background: rgb(5, 5, 6); pointer-events: none; }
+
+.panel { width: min(92vw, 760px); height: min(92vw, 760px); max-height: 92dvh; max-width: 92dvw; overflow: hidden; }
+
+.side { flex: 0 0 27%; min-width: 0px; overflow: hidden; }
+
+.logo { min-width: 0px; overflow: hidden; }
+
+.logo b { display: block; width: 100%; font-size: clamp(12px, 2.8vw, 22px); line-height: 1.15; letter-spacing: clamp(1px, 0.25vw, 2px); white-space: normal; overflow-wrap: anywhere; }
+
+.logo span { line-height: 1.35; white-space: normal; }
+
+.main { min-width: 0px; min-height: 0px; overflow: hidden; }
+
+.top { min-width: 0px; flex: 0 0 auto; }
+
+.top h1 { min-width: 0px; flex: 1 1 auto; font-size: clamp(17px, 3vw, 24px); line-height: 1.15; overflow-wrap: anywhere; margin-right: 10px; }
+
+.status { flex: 0 0 auto; white-space: nowrap; }
+
+.content { min-height: 0px; max-height: calc(100% - 65px); overflow: hidden auto; padding-right: 5px; padding-bottom: 8px; overscroll-behavior: contain; scrollbar-width: thin; }
+
+.card { min-width: 0px; }
+
+.row { min-width: 0px; }
+
+.row > div:first-child { min-width: 0px; flex: 1 1 auto; }
+
+.title, .desc { overflow-wrap: anywhere; word-break: normal; }
+
+.switch { flex: 0 0 auto; }
+
+.range { display: block; min-width: 0px; }
+
+.launch { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+@media (max-width: 600px) {
+  .panel { width: 92vw; height: 92vw; max-width: 92vw; max-height: 92vw; border-radius: 24px; }
+  .side { padding: 18px 10px; gap: 8px; }
+  .logo { padding: 8px 3px 18px; }
+  .logo b { font-size: clamp(10px, 3.5vw, 17px); letter-spacing: 1px; }
+  .logo span { font-size: 8px; letter-spacing: 2px; }
+  .tab { padding: 12px 8px; border-radius: 12px; font-size: clamp(10px, 2.8vw, 14px); line-height: 1.2; }
+  .main { padding: 20px 16px 16px; }
+  .top { align-items: center; gap: 6px; margin-bottom: 16px; }
+  .top h1 { font-size: clamp(15px, 4.5vw, 21px); margin-right: 4px; }
+  .status { font-size: 9px; padding: 6px 8px; }
+  .card { padding: 14px; margin-bottom: 10px; border-radius: 16px; }
+  .title { font-size: clamp(14px, 4vw, 18px); line-height: 1.15; }
+  .desc { font-size: 10px; line-height: 1.3; margin-top: 4px; }
+  .value { font-size: 11px; }
+  .switch { width: 44px; height: 24px; }
+  .switch span { width: 16px; height: 16px; }
+  .switch.on span { transform: translateX(18px); }
+  .content { max-height: calc(100% - 57px); padding-right: 3px; }
+  .note { font-size: 8px; line-height: 1.3; }
+}
+
+@media (max-width: 360px) {
+  .panel { width: 94vw; height: 94vw; max-width: 94vw; max-height: 94vw; }
+  .side { flex-basis: 29%; padding-left: 8px; padding-right: 8px; }
+  .main { padding: 18px 12px 12px; }
+  .top h1 { font-size: 15px; }
+  .status { font-size: 8px; padding: 5px 6px; }
+  .card { padding: 12px; }
+}
+
+.logo-image-slot { width: clamp(50px, 10vw, 70px); height: clamp(50px, 10vw, 70px); margin: 8px auto 0px; border: 0px; border-radius: 0px; background: none; box-shadow: none; overflow: visible; flex: 0 0 auto; }
+
+@media (max-width: 600px) {
+  .logo-image-slot { width: clamp(46px, 12vw, 58px); height: clamp(46px, 12vw, 58px); margin-top: 7px; border-radius: 13px; }
+}
+
+@media (max-width: 360px) {
+  .logo-image-slot { width: 44px; height: 44px; border-radius: 11px; }
+}
+
+.logo-image-slot img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center center; }
+
+.tab, .launch { display: flex; align-items: center; gap: 9px; }
+
+.tab i, .launch i { flex: 0 0 auto; font-size: 20px; line-height: 1; }
+
+.card .title { display: flex; align-items: center; gap: 9px; }
+
+.card .title i { flex: 0 0 auto; font-size: 20px; }
+
+@media (max-width: 600px) {
+  .tab i, .launch i { font-size: 18px; }
+  .card .title i { font-size: 18px; }
+}
+
+.logo b { font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 800; text-transform: none; letter-spacing: clamp(0.5px, 0.12vw, 1.2px); line-height: 1.08; text-shadow: rgba(255, 255, 255, 0.094) 0px 1px 0px, rgb(0, 0, 0) 0px 8px 24px; }
+
+.logo .brand-head { color: rgb(154, 154, 157); background: linear-gradient(rgb(196, 196, 199) 0%, rgb(119, 119, 122) 55%, rgb(164, 164, 167) 100%) text; -webkit-text-fill-color: transparent; }
+
+.logo .brand-munnizx { color: rgb(242, 242, 244); background: linear-gradient(rgb(255, 255, 255) 0%, rgb(189, 189, 193) 48%, rgb(245, 245, 247) 100%) text; -webkit-text-fill-color: transparent; }
+
+*, ::before, ::after { transition: color 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+.panel { transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, background 0.5s; }
+
+.panel:hover { transform: translateY(-2px); box-shadow: rgb(0, 0, 0) 0px 34px 100px, rgb(102, 102, 102) 0px 1px inset; }
+
+.tab { will-change: transform, background, box-shadow; }
+
+.tab:hover { transform: translateX(3px); }
+
+.tab.active { transform: translateX(2px); }
+
+.card { will-change: transform, box-shadow, border-color; }
+
+.card:hover { transform: translateY(-2px); border-color: rgb(75, 75, 78); box-shadow: rgb(85, 85, 85) 0px 1px inset, rgba(0, 0, 0, 0.533) 0px 16px 34px; }
+
+.switch { will-change: transform, background, box-shadow; }
+
+.switch:hover { transform: scale(1.04); }
+
+.switch:active { transform: scale(0.96); }
+
+.launch { will-change: transform, filter, box-shadow; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s, box-shadow 0.35s, background 0.35s; }
+
+.launch:hover { transform: translateY(-2px) scale(1.01); box-shadow: rgba(0, 0, 0, 0.667) 0px 12px 32px, rgba(255, 255, 255, 0.094) 0px 0px 24px; }
+
+.launch:active { transform: translateY(1px) scale(0.98); filter: brightness(0.96); }
+
+.tab:active { transform: scale(0.97); }
+
+.range { transition: filter 0.3s; }
+
+.range:hover { filter: brightness(1.12); }
+
+.status { transition: box-shadow 0.4s, transform 0.35s; }
+
+.status:hover { transform: translateY(-1px); box-shadow: rgba(255, 255, 255, 0.07) 0px 0px 20px; }
+
+.logo-image-slot { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s, border-color 0.35s; }
+
+.logo-image-slot:hover { transform: scale(1.04) rotate(0.5deg); }
+
+.logo-image-slot img { transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s; }
+
+.logo-image-slot:hover img { transform: scale(1.045); filter: brightness(1.06) contrast(1.04); }
+
+.content { animation-duration: 0.42s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+.chat-button { position: relative; width: 32px; height: 32px; margin: 8px auto 0px; padding: 0px; display: grid; place-items: center; border: 1px solid rgb(65, 65, 69); border-radius: 50%; background: linear-gradient(145deg, rgb(32, 32, 35), rgb(12, 12, 14)); color: rgb(207, 207, 210); cursor: pointer; box-shadow: rgb(85, 85, 85) 0px 1px inset, rgba(0, 0, 0, 0.6) 0px 6px 16px; isolation: isolate; -webkit-tap-highlight-color: transparent; animation: 2.8s ease-in-out 0s infinite normal none running chatCorePulse; }
+
+.chat-button::before, .chat-button::after { content: ""; position: absolute; inset: -3px; border: 1px solid rgba(207, 207, 210, 0.133); border-radius: 50%; pointer-events: none; z-index: -1; }
+
+.chat-button::before { animation: 2.8s cubic-bezier(0.22, 1, 0.36, 1) 0s infinite normal none running chatWaterRing; }
+
+.chat-button::after { inset: -2px; border-color: rgba(255, 255, 255, 0.08); animation: 2.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s infinite normal none running chatWaterRing; }
+
+.chat-button i { font-size: 16px; line-height: 1; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s; }
+
+.chat-button:hover { color: rgb(255, 255, 255); border-color: rgb(98, 98, 103); transform: translateY(-1px) scale(1.04); box-shadow: rgb(102, 102, 102) 0px 1px inset, rgba(0, 0, 0, 0.667) 0px 9px 22px, rgba(255, 255, 255, 0.07) 0px 0px 16px; }
+
+.chat-button:hover i { transform: scale(1.08); }
+
+.chat-button:active { transform: scale(0.93); }
+
+@keyframes chatWaterRing { 
+  0% { transform: scale(0.9); opacity: 0; }
+  12% { opacity: 0.45; }
+  55% { opacity: 0.16; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+@keyframes chatCorePulse { 
+  0%, 100% { box-shadow: rgb(85, 85, 85) 0px 1px inset, rgba(0, 0, 0, 0.6) 0px 6px 16px; }
+  50% { box-shadow: rgb(104, 104, 107) 0px 1px inset, rgba(0, 0, 0, 0.667) 0px 7px 20px, rgba(255, 255, 255, 0.07) 0px 0px 13px; }
+}
+
+@media (max-width: 600px) {
+  .chat-button { width: 28px; height: 28px; margin-top: 7px; }
+  .chat-button i { font-size: 14px; }
+}
+
+.panel { background: rgba(10, 10, 12, 0.58) !important; backdrop-filter: blur(24px) saturate(125%) !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; box-shadow: rgba(0, 0, 0, 0.62) 0px 28px 80px, rgba(255, 255, 255, 0.07) 0px 1px 0px inset, rgba(255, 255, 255, 0.024) 0px 0px 35px inset !important; }
+
+.panel::before { content: ""; position: absolute; inset: 0px; border-radius: inherit; pointer-events: none; background: linear-gradient(135deg, rgba(255, 255, 255, 0.055), transparent 28%, transparent 72%, rgba(255, 255, 255, 0.02)); z-index: -1; }
+
+.cards .card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(8, 8, 11, 0.48)) !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; backdrop-filter: blur(18px) saturate(135%) !important; box-shadow: rgba(255, 255, 255, 0.055) 0px 1px 0px inset, rgba(255, 255, 255, 0.02) 0px 0px 24px inset, rgba(0, 0, 0, 0.18) 0px 12px 30px !important; }
+
+.top h1 { display: flex; align-items: center; gap: 9px; }
+
+.top h1 .heading-icon { display: inline-flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; flex: 0 0 auto; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+#points-network-canvas { position: fixed; inset: 0px; width: 100%; height: 100%; z-index: 0; pointer-events: none; background: rgb(0, 0, 0); opacity: 0.92; }
+
+body { position: relative; isolation: isolate; }
+
+.panel { position: relative; z-index: 1; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.silent-aim-percentage, .silent-aim-value, .range-value, .slider-value { -webkit-text-stroke: 0.35px rgba(255, 255, 255, 0.28); filter: drop-shadow(rgba(255, 255, 255, 0.1) 0px 0px 7px); font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important; font-weight: 900 !important; letter-spacing: -0.035em !important; font-variant-numeric: tabular-nums !important; color: rgba(255, 255, 255, 0.98) !important; text-shadow: rgba(255, 255, 255, 0.22) 0px 1px 0px, rgba(255, 255, 255, 0.2) 0px 0px 14px, rgba(0, 0, 0, 0.45) 0px 4px 22px !important; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+#v1 { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Arial, sans-serif !important; font-size: clamp(14px, 2.2vw, 18px) !important; font-weight: 600 !important; letter-spacing: -0.018em !important; line-height: 1 !important; font-variant-numeric: tabular-nums !important; color: rgba(255, 255, 255, 0.94) !important; background: linear-gradient(rgba(255, 255, 255, 0.98) 0%, rgba(211, 211, 216, 0.84) 100%) text !important; -webkit-text-fill-color: transparent !important; text-shadow: rgba(255, 255, 255, 0.13) 0px 0px 10px !important; -webkit-text-stroke: 0px !important; filter: drop-shadow(rgba(255, 255, 255, 0.07) 0px 0px 5px) !important; transform: none !important; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.card { overflow: hidden; background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(10, 10, 13, 0.24)) !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; box-shadow: rgba(255, 255, 255, 0.035) 0px 1px 0px inset, rgba(255, 255, 255, 0.02) 0px 0px 24px inset, rgba(0, 0, 0, 0.22) 0px 12px 34px !important; backdrop-filter: blur(26px) saturate(135%) !important; border-radius: 18px !important; }
+
+.card::before, .card::after { border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; box-shadow: none !important; }
+
+.card:hover { box-shadow: rgba(255, 255, 255, 0.05) 0px 1px 0px inset, rgba(255, 255, 255, 0.024) 0px 0px 28px inset, rgba(0, 0, 0, 0.28) 0px 16px 40px !important; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+#heading > span { font-style: italic !important; font-weight: 700 !important; }
+
+#heading > i.heading-icon { font-style: normal !important; color: rgb(255, 255, 255) !important; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+:root { --panel-muted: #aaa; --brand-foreground: #eee; }
+
+.logo .panel-brand { margin-top: 10px; font-size: 16px; letter-spacing: 0px; color: var(--brand-foreground); }
+
+.scope-note, .activation-status { font-size: 11px; line-height: 1.45; color: var(--panel-muted); letter-spacing: 0px; }
+
+.scope-note { margin: 0px 0px 12px; }
+
+.activation-status { margin: 8px 0px 0px; flex-shrink: 0; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.mht-click-bubble { position: fixed; width: 18px; height: 18px; margin: 0px; border-radius: 50%; pointer-events: none; z-index: 99999; background: rgba(255, 255, 255, 0.34); box-shadow: rgba(255, 255, 255, 0.12) 0px 0px 0px 1px, rgba(255, 255, 255, 0.18) 0px 0px 18px; transform: translate(-50%, -50%) scale(0.35); opacity: 0.78; animation: 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0s 1 normal forwards running mhtClickBubble; }
+
+@keyframes mhtClickBubble { 
+  0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0.78; }
+  55% { transform: translate(-50%, -50%) scale(2.15); opacity: 0.28; }
+  100% { transform: translate(-50%, -50%) scale(3.35); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mht-click-bubble { animation-duration: 0.25s; }
+}</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.section-title, .section-title span, .section-title strong, h2.section-title { font-style: italic !important; }
+
+.section-title i, .section-title .ph, .section-title > i:first-child { font-style: normal !important; color: rgb(255, 255, 255) !important; }
+
+/* ---- módulos de código / arena / curvas ---- */
+.code-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+.code-toggle, .code-copy, .code-tab, .curve-chip { font: inherit; font-size: 10px; font-weight: 700; letter-spacing: .3px; padding: 5px 11px; border-radius: 20px; border: 1px solid #3f3f42; background: #16161a; color: #9a9a9e; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.code-toggle:hover, .code-copy:hover, .code-tab:hover, .curve-chip:hover { color: #fff; border-color: #6f6f74; }
+.code-toggle { display: flex; align-items: center; gap: 6px; }
+.code-toggle i { font-size: 13px; }
+.code-wrap { display: none; margin-top: 10px; }
+.code-wrap.open { display: block; }
+.code-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.code-tabs { display: flex; gap: 6px; }
+.code-tab.on, .curve-chip.on { color: #fff; border-color: #8a8a90; background: #26262a; }
+.code-copy.done { color: #0a0a0a; background: #dcdcdc; border-color: #dcdcdc; }
+pre.code { margin: 0; max-height: 176px; overflow: auto; background: #0a0a0c; border: 1px solid #2b2b2e; border-radius: 12px; padding: 11px; font: 10.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #bfbfc4; white-space: pre; tab-size: 2; user-select: text; }
+pre.code[hidden] { display: none; }
+.tag-mod { font-size: 9px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #0d0d0d; background: #cfcfd3; border-radius: 5px; padding: 2px 6px; }
+.card .title .tag-mod { flex: 0 0 auto; }
+.curves { display: flex; gap: 6px; margin-top: 10px; }
+button.status { font-family: inherit; background: #151517; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.status:hover { color: #fff; border-color: #7a7a7f; }
+#arena { position: fixed; inset: 0; z-index: 9998; display: none; place-items: center; background: rgba(0, 0, 0, .72); backdrop-filter: blur(8px); }
+#arena.open { display: grid; }
+.arena-box { width: min(94vw, 470px); border-radius: 22px; border: 1px solid rgba(255, 255, 255, .14); background: linear-gradient(160deg, #1a1a1d, #0a0a0c); box-shadow: 0 30px 80px #000; padding: 14px; }
+.arena-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.arena-head b { font-size: 13px; letter-spacing: .4px; }
+.arena-head button { font: inherit; font-size: 11px; padding: 6px 12px; border-radius: 20px; border: 1px solid #4a4a4e; background: #1d1d20; color: #ddd; cursor: pointer; }
+#arena-canvas { width: 100%; height: 240px; display: block; border-radius: 14px; background: #0c0c0e; border: 1px solid #2c2c30; touch-action: none; cursor: crosshair; }
+.arena-foot { display: flex; justify-content: space-between; font-size: 10px; color: #8d8d92; margin-top: 9px; letter-spacing: .3px; }
+.arena-foot b { color: #fff; }
+#yf-log { font-size: 10px; line-height: 1.6; color: #8d8d92; margin: 8px 0 0; font-family: ui-monospace, Menlo, monospace; min-height: 14px; }
+</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>yesffz — Painel de sensibilidade</title>
+<meta name="description" content="Perfil de sensibilidade e resposta tátil yesffz.">
+<meta property="og:title" content="yesffz — Painel de sensibilidade">
+<meta property="og:description" content="Perfil de sensibilidade e resposta tátil yesffz.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="application-name" content="yesffz">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="yesffz">
+<link rel="icon" href="https://painel-yesffz.lovable.app/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://painel-yesffz.lovable.app/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://painel-yesffz.lovable.app/apple-touch-icon.png">
+
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
+</head>
+<body>
+
+<canvas id="points-network-canvas" aria-hidden="true"></canvas>
+<script>
+(()=>{
+ const c=document.getElementById('points-network-canvas'),x=c.getContext('2d',{alpha:false});
+ let w=0,h=0,dpr=1,pts=[];
+ const resize=()=>{dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(dpr,0,0,dpr,0,0);const n=Math.min(125,Math.max(55,Math.floor(w*h/11500)));pts=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*2.8,vy:(Math.random()-.5)*2.8,r:Math.random()*1.15+.35}));};
+ const draw=(now=performance.now())=>{const frame=window.yesffzEngines?.stepFrame(now);const frameScale=frame?frame.deltaMs/(1000/60):1;x.fillStyle='#000';x.fillRect(0,0,w,h);for(const p of pts){p.x+=p.vx*frameScale;p.y+=p.vy*frameScale;if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;}for(let i=0;i<pts.length;i++){const a=pts[i];x.beginPath();x.arc(a.x,a.y,a.r,0,Math.PI*2);x.fillStyle='#fff';x.fill();for(let j=i+1;j<pts.length;j++){const b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);if(d<125){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.strokeStyle='rgba(255,255,255,'+(0.20*(1-d/125))+')';x.lineWidth=.55;x.stroke();}}}requestAnimationFrame(draw)};
+ addEventListener('resize',resize,{passive:true});resize();draw();
+})();
+</script>
+
+<div class="panel">
+  <aside class="side">
+    <div class="logo"><div class="logo-image-slot" aria-label="Ícone"><img src="https://painel-yesffz.lovable.app/__l5e/assets-v1/effa4601-0009-4d9e-ab67-400ce12338b6/scream-face-close.png" alt="Scream"></div><b class="panel-brand">yesffz</b></div>
+    <button class="tab active" data-tab="aim"><i class="ph ph-crosshair"></i></button>
+    <button class="tab" data-tab="assist"><i class="ph ph-sliders-horizontal"></i></button>
+    <button class="tab" data-tab="launch"><i class="ph ph-game-controller"></i></button>
+  </aside>
+  <main class="main">
+    <div class="top"><h1 id="heading"><i class="ph ph-compass heading-icon" aria-hidden="true"></i><span>Funções iniciais:</span></h1><button class="status" id="test-btn" aria-label="Testar mira"><i></i>Testar</button></div>
+
+    <section id="aim" class="content active">
+
+      <div class="card" data-mod="adjust">
+        <div class="row"><div><div class="title"><i class="ph ph-shield-chevron"></i><span>Ajustar sensi:</span><span class="tag-mod">headtrick</span></div><div class="desc">Sobe na cabeça, trava no osso e não passa até você soltar o tiro.</div></div><button class="switch" data-function="adjust" role="switch" aria-checked="false" aria-label="Ajustar sensi:"><span></span></button></div>
+        <div class="row" style="margin-top:8px"><span class="value">Ganho de cabeça</span><span class="value" data-out="adjust">1.35</span></div>
+        <input class="range" type="range" min="0.6" max="2.6" step="0.05" value="1.35" data-cfg="adjust" aria-label="Ganho de cabeça">
+        <div class="code-head"><button class="code-toggle"><i class="ph ph-code"></i>Código</button><span class="value" data-state="adjust">inativo</span></div>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="code-tabs"><button class="code-tab on" data-lang="js">JS</button><button class="code-tab" data-lang="lua">Lua</button></div><button class="code-copy">Copiar</button></div>
+          <pre class="code" data-src="js"></pre>
+          <pre class="code" data-src="lua" hidden></pre>
+        </div>
+      </div>
+
+      <div class="card" data-mod="smooth">
+        <div class="row"><div><div class="title"><i class="ph ph-wave-triangle"></i><span>Suavizar mira:</span><span class="tag-mod">smooth aim</span></div><div class="desc">Interpola o trajeto até a cabeça com curva e limite de velocidade.</div></div><button class="switch" data-function="smooth" role="switch" aria-checked="false" aria-label="Suavizar mira:"><span></span></button></div>
+        <div class="row" style="margin-top:8px"><span class="value">Suavidade</span><span class="value" data-out="smooth">0.55</span></div>
+        <input class="range" type="range" min="0" max="0.95" step="0.01" value="0.55" data-cfg="smooth" aria-label="Suavidade">
+        <div class="curves">
+          <button class="curve-chip" data-curve="linear">linear</button>
+          <button class="curve-chip on" data-curve="suave">suave</button>
+          <button class="curve-chip" data-curve="cinetico">cinético</button>
+        </div>
+        <div class="code-head"><button class="code-toggle"><i class="ph ph-code"></i>Código</button><span class="value" data-state="smooth">inativo</span></div>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="code-tabs"><button class="code-tab on" data-lang="js">JS</button><button class="code-tab" data-lang="lua">Lua</button></div><button class="code-copy">Copiar</button></div>
+          <pre class="code" data-src="js"></pre>
+          <pre class="code" data-src="lua" hidden></pre>
+        </div>
+      </div>
+
+      <div class="card" data-mod="improve">
+        <div class="row"><div><div class="title"><i class="ph ph-target"></i><span>Melhorar sensi:</span><span class="tag-mod">no recoil</span></div><div class="desc">Mira não abre e as balas não dispersam durante o spray.</div></div><button class="switch" data-function="improve" role="switch" aria-checked="false" aria-label="Melhorar sensi:"><span></span></button></div>
+        <div class="row" style="margin-top:8px"><span class="value">Compensação</span><span class="value" data-out="improve">0.92</span></div>
+        <input class="range" type="range" min="0.3" max="1" step="0.01" value="0.92" data-cfg="improve" aria-label="Compensação de recuo">
+        <div class="code-head"><button class="code-toggle"><i class="ph ph-code"></i>Código</button><span class="value" data-state="improve">inativo</span></div>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="code-tabs"><button class="code-tab on" data-lang="js">JS</button><button class="code-tab" data-lang="lua">Lua</button></div><button class="code-copy">Copiar</button></div>
+          <pre class="code" data-src="js"></pre>
+          <pre class="code" data-src="lua" hidden></pre>
+        </div>
+      </div>
+
+      <div class="card" data-mod="steady">
+        <div class="row"><div><div class="title"><i class="ph ph-wave-sine"></i><span>Remover “tremedeiras”:</span><span class="tag-mod">filtro</span></div><div class="desc">Filtro anti-tremor com zona morta e micro-passo controlado.</div></div><button class="switch" data-function="steady" role="switch" aria-checked="false" aria-label="Remover “tremedeiras”:"><span></span></button></div>
+        <div class="row" style="margin-top:8px"><span class="value">Filtragem</span><span class="value" data-out="steady">0.72</span></div>
+        <input class="range" type="range" min="0" max="0.95" step="0.01" value="0.72" data-cfg="steady" aria-label="Filtragem">
+        <div class="code-head"><button class="code-toggle"><i class="ph ph-code"></i>Código</button><span class="value" data-state="steady">inativo</span></div>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="code-tabs"><button class="code-tab on" data-lang="js">JS</button><button class="code-tab" data-lang="lua">Lua</button></div><button class="code-copy">Copiar</button></div>
+          <pre class="code" data-src="js"></pre>
+          <pre class="code" data-src="lua" hidden></pre>
+        </div>
+      </div>
+
+      <div class="card" data-mod="lock">
+        <div class="row"><div><div class="title"><i class="ph ph-lock-key-open"></i><span>Mira grudante:</span><span class="tag-mod">aimlock</span></div><div class="desc">AimLock com cone de FOV, ímã de osso e histerese de troca.</div></div><button class="switch" data-function="lock" role="switch" aria-checked="false" aria-label="Mira grudante:"><span></span></button></div>
+        <div class="row" style="margin-top:8px"><span class="value">Raio de trava</span><span class="value" data-out="lock">120</span></div>
+        <input class="range" type="range" min="40" max="260" step="5" value="120" data-cfg="lock" aria-label="Raio de trava">
+        <div class="code-head"><button class="code-toggle"><i class="ph ph-code"></i>Código</button><span class="value" data-state="lock">inativo</span></div>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="code-tabs"><button class="code-tab on" data-lang="js">JS</button><button class="code-tab" data-lang="lua">Lua</button></div><button class="code-copy">Copiar</button></div>
+          <pre class="code" data-src="js"></pre>
+          <pre class="code" data-src="lua" hidden></pre>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="assist" class="content">
+
+      <div class="card" data-mod="fps">
+        <div class="row"><div><div class="title"><i class="ph ph-hand-eye"></i><span>Elevar FPS:</span><span class="tag-mod">otimização</span></div><div class="desc">Governador de frame budget com limite de delta e modo adaptativo.</div></div><button class="switch" data-function="fps" role="switch" aria-checked="false" aria-label="Elevar FPS:"><span></span></button></div>
+        <div class="row" style="margin-top:8px"><span class="value">FPS alvo</span><span class="value" data-out="fps">60</span></div>
+        <input class="range" type="range" min="45" max="120" step="5" value="60" data-cfg="fps" aria-label="FPS alvo">
+        <div class="code-head"><button class="code-toggle"><i class="ph ph-code"></i>Código</button><span class="value" data-state="fps">inativo</span></div>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="code-tabs"><button class="code-tab on" data-lang="js">JS</button><button class="code-tab" data-lang="lua">Lua</button></div><button class="code-copy">Copiar</button></div>
+          <pre class="code" data-src="js"></pre>
+          <pre class="code" data-src="lua" hidden></pre>
+        </div>
+      </div>
+
+      <div class="card" data-mod="delay">
+        <div class="row"><div><div class="title"><i class="ph ph-timer"></i><span>Remover delay:</span><span class="tag-mod">otimização</span></div><div class="desc">Predição de toque com extrapolação vetorial e limite de px.</div></div><button class="switch" data-function="delay" role="switch" aria-checked="false" aria-label="Remover delay:"><span></span></button></div>
+        <div class="row" style="margin-top:8px"><span class="value">Predição</span><span class="value" data-out="delay">0.14</span></div>
+        <input class="range" type="range" min="0" max="0.4" step="0.01" value="0.14" data-cfg="delay" aria-label="Predição">
+        <div class="code-head"><button class="code-toggle"><i class="ph ph-code"></i>Código</button><span class="value" data-state="delay">inativo</span></div>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="code-tabs"><button class="code-tab on" data-lang="js">JS</button><button class="code-tab" data-lang="lua">Lua</button></div><button class="code-copy">Copiar</button></div>
+          <pre class="code" data-src="js"></pre>
+          <pre class="code" data-src="lua" hidden></pre>
+        </div>
+      </div>
+
+      <div class="card" data-mod="control">
+        <div class="row"><div><div class="title"><i class="ph ph-faders-horizontal"></i><span>Controle de mira:</span><span class="tag-mod">otimização</span></div><div class="desc">Curva de ganho fino/rápido com passo mínimo sub-pixel.</div></div><button class="switch" data-function="control" role="switch" aria-checked="false" aria-label="Controle de mira:"><span></span></button></div>
+        <div class="row" style="margin-top:8px"><span class="value">Ganho fino</span><span class="value" data-out="control">0.88</span></div>
+        <input class="range" type="range" min="0.4" max="1" step="0.01" value="0.88" data-cfg="control" aria-label="Ganho fino">
+        <div class="code-head"><button class="code-toggle"><i class="ph ph-code"></i>Código</button><span class="value" data-state="control">inativo</span></div>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="code-tabs"><button class="code-tab on" data-lang="js">JS</button><button class="code-tab" data-lang="lua">Lua</button></div><button class="code-copy">Copiar</button></div>
+          <pre class="code" data-src="js"></pre>
+          <pre class="code" data-src="lua" hidden></pre>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="launch" class="content">
+      <div class="card"><div class="title"><i class="ph ph-fire"></i>Free Fire</div><div class="desc">Free Fire PADRÃO · injeta o perfil e abre o jogo.</div><button class="launch" data-game="ff" aria-label="Ativar Free Fire"><i class="ph ph-syringe"></i><span>Ativar</span></button></div>
+      <div class="card"><div class="title"><i class="ph ph-fire"></i>Free Fire MAX</div><div class="desc">Free Fire MAX · injeta o perfil e abre o jogo.</div><button class="launch" data-game="max" aria-label="Ativar Free Fire MAX"><i class="ph ph-syringe"></i><span>Ativar</span></button></div>
+      <p id="yf-log"></p>
+    </section>
+    <p id="activation-status" class="activation-status" role="status" aria-live="polite"></p>
+  </main>
+</div>
+
+<div id="arena" role="dialog" aria-label="Teste de mira">
+  <div class="arena-box">
+    <div class="arena-head"><b>Teste de mira</b><button id="arena-close">Fechar</button></div>
+    <canvas id="arena-canvas" width="900" height="480"></canvas>
+    <div class="arena-foot"><span>Toque e segure para disparar</span><span>Headshots: <b id="arena-hits">0</b></span></div>
+  </div>
+</div>
+
+<!-- ================= MÓDULOS (fonte única: roda na demo e é exibida no código) ================= -->
+<script type="text/plain" id="src-adjust-js">
+/* HEADTRICK — corrige a mira para o osso da cabeça e trava sem passar */
+(function () {
+  var s = { gain: 1.35, ceiling: 1, on: false, fire: false };
+  return {
+    id: 'adjust',
+    set: function (k, v) { if (k in s) s[k] = v; },
+    enable: function (v) { s.on = !!v; if (!v) s.fire = false; },
+    fire: function (v) { s.fire = !!v; },
+    solve: function (cx, cy, tx, ty, dt) {
+      if (!s.on) return { x: 0, y: 0 };
+      var dx = tx - cx, dy = ty - cy;
+      var d = Math.hypot(dx, dy) || 1;
+      var falloff = Math.min(1, 300 / (d + 120));      // perde força com distância
+      var k = Math.min(1, s.gain * falloff * (s.fire ? 1.65 : 0.8) * dt * 30);
+      var x = dx * k, y = dy * k;
+      if (Math.abs(x) > Math.abs(dx)) x = dx;          // nunca passa no eixo X
+      var cap = Math.abs(dy) * s.ceiling;              // teto: para na cabeça
+      if (Math.abs(y) > cap) y = (y < 0 ? -1 : 1) * cap;
+      return { x: x, y: y };
+    }
+  };
+})();
+</script>
+<script type="text/plain" id="src-adjust-lua">
+--[[ yesffz · HEADTRICK (GameGuardian / executor) ]]
+-- offsets de exemplo; reescanear após update do FF
+local BASE   = 0x0
+local OFFS_Y = 0x1C   -- eixo vertical da mira
+local OFFS_X = 0x20   -- eixo horizontal
+local GAIN   = 1.35   -- 0.6 ~ 2.6
+local CEIL   = 1.00   -- 1.0 = não passa da cabeça
+local FIRE   = 0x88   -- flag de disparo (1 = atirando)
+
+gg.setRanges(gg.REGION_C_ALLOC | gg.REGION_ANONYMOUS)
+local base = gg.getRangesList("libil2cpp.so")[1].start + BASE
+
+local function ler(off)
+  return gg.getValues({{address = base + off, flags = gg.TYPE_FLOAT}})[1].value
+end
+
+local function mover(off, delta)
+  if delta == 0 then return end
+  gg.setValues({{address = base + off, flags = gg.TYPE_FLOAT, value = ler(off) + delta}})
+end
+
+while true do
+  if ler(FIRE) > 0.5 then
+    local dx, dy = ler(OFFS_X), ler(OFFS_Y)
+    local d  = math.sqrt(dx * dx + dy * dy)
+    local k  = math.min(1, GAIN * math.min(1, 300 / (d + 120)) * 0.5)
+    local my = dy * k
+    if math.abs(my) > math.abs(dy) * CEIL then
+      my = (my < 0 and -1 or 1) * math.abs(dy) * CEIL
+    end
+    mover(OFFS_X, -dx * k)
+    mover(OFFS_Y, -my)
+  end
+  gg.sleep(16)
+end
+</script>
+
+<script type="text/plain" id="src-smooth-js">
+/* SMOOTH AIM — interpolação com curva de aceleração e clamp de velocidade */
+(function () {
+  var s = { amount: 0.55, speed: 16, curve: 'suave', on: false };
+  var ease = {
+    linear: function (t) { return t; },
+    suave: function (t) { return t * t * (3 - 2 * t); },        // smoothstep
+    cinetico: function (t) { return 1 - Math.pow(1 - t, 3); }   // ease-out cubic
+  };
+  return {
+    id: 'smooth',
+    set: function (k, v) { if (k in s) s[k] = v; },
+    enable: function (v) { s.on = !!v; },
+    /* aproxima (cx,cy) de (tx,ty); amount 0 = teleporte */
+    step: function (cx, cy, tx, ty, dt) {
+      if (!s.on || s.amount <= 0) return { x: tx, y: ty };
+      var base = Math.min(0.98, s.amount);
+      var k = 1 - Math.pow(1 - base, Math.max(0.001, dt * s.speed));
+      k = (ease[s.curve] || ease.suave)(Math.min(1, k));
+      var dx = tx - cx, dy = ty - cy;
+      var d = Math.hypot(dx, dy) || 1;
+      var maxStep = 1400 * dt;                 // clamp: nunca teleporta
+      var mv = Math.min(d * k, maxStep);
+      return { x: cx + (dx / d) * mv, y: cy + (dy / d) * mv };
+    }
+  };
+})();
+</script>
+<script type="text/plain" id="src-smooth-lua">
+--[[ yesffz · SMOOTH AIM (curva + clamp de velocidade) ]]
+local AMOUNT = 0.55     -- 0 = teleporte · 0.95 = bem lento
+local SPEED  = 16
+local MAXSTEP = 22      -- px máx por tick
+local CURVE  = "suave"  -- linear | suave | cinetico
+
+local ease = {
+  linear   = function (t) return t end,
+  suave    = function (t) return t * t * (3 - 2 * t) end,
+  cinetico = function (t) return 1 - (1 - t) ^ 3 end
+}
+
+local base = gg.getRangesList("libil2cpp.so")[1].start + 0x0
+local lx, ly = 0, 0
+
+local function ler(off) return gg.getValues({{address = base + off, flags = gg.TYPE_FLOAT}})[1].value end
+
+local function step(cx, cy, tx, ty)
+  local k = 1 - (1 - math.min(0.98, AMOUNT)) ^ SPEED
+  k = (ease[CURVE] or ease.suave)(math.min(1, k))
+  local dx, dy = tx - cx, ty - cy
+  local d = math.sqrt(dx * dx + dy * dy)
+  if d == 0 then return cx, cy end
+  local mv = math.min(d * k, MAXSTEP)
+  return cx + dx / d * mv, cy + dy / d * mv
+end
+
+while true do
+  local cx, cy = ler(0x20), ler(0x1C)
+  local nx, ny = step(cx, cy, lx ~= 0 and lx or cx, ly ~= 0 and ly or cy)
+  -- alvo real vem do headtrick/aimlock: aqui usamos o próprio delta
+  lx, ly = cx + (cx - nx), cy + (cy - ny)
+  gg.setValues({
+    {address = base + 0x20, flags = gg.TYPE_FLOAT, value = nx},
+    {address = base + 0x1C, flags = gg.TYPE_FLOAT, value = ny}
+  })
+  gg.sleep(8)
+end
+</script>
+
+<script type="text/plain" id="src-improve-js">
+/* NO RECOIL — anula subida da mira e zera dispersão do spray */
+(function () {
+  var s = { comp: 0.92, spread: 0.34, on: false, climb: 0 };
+  return {
+    id: 'improve',
+    set: function (k, v) { if (k in s) s[k] = v; },
+    enable: function (v) { s.on = !!v; if (!v) s.climb = 0; },
+    recoil: function (dt, firing) {
+      if (!firing) { s.climb = 0; return 0; }
+      var rate = s.on ? 46 * (1 - s.comp) : 46;
+      s.climb += rate * dt;
+      return s.climb;
+    },
+    spread: function () {
+      var a = s.on ? 0.12 : s.spread;
+      return { x: (Math.random() - 0.5) * a * 2, y: (Math.random() - 0.5) * a * 2 };
+    }
+  };
+})();
+</script>
+<script type="text/plain" id="src-improve-lua">
+--[[ yesffz · NO RECOIL / NO SPREAD ]]
+local OFFS_RECOIL = 0x1C
+local OFFS_SPREAD = 0x2C
+local COMP        = 0.92
+local SPREAD_LOCK = 0.02
+local FIRE        = 0x88
+
+local base = gg.getRangesList("libil2cpp.so")[1].start + 0x0
+local function w(off, v) gg.setValues({{address = base + off, flags = gg.TYPE_FLOAT, value = v}}) end
+local function r(off) return gg.getValues({{address = base + off, flags = gg.TYPE_FLOAT}})[1].value end
+
+while true do
+  if r(FIRE) > 0.5 then
+    w(OFFS_SPREAD, SPREAD_LOCK)
+    local rec = r(OFFS_RECOIL)
+    if rec ~= 0 then w(OFFS_RECOIL, rec * (1 - COMP)) end
+  end
+  gg.sleep(10)
+end
+</script>
+
+<script type="text/plain" id="src-steady-js">
+/* SMOOTH FILTER — zona morta e micro-passo contra tremor de dedo */
+(function () {
+  var s = { smooth: 0.72, dead: 0.7, on: false, last: null };
+  return {
+    id: 'steady',
+    set: function (k, v) { if (k in s) s[k] = v; },
+    enable: function (v) { s.on = !!v; if (!v) s.last = null; },
+    filter: function (x, y) {
+      if (!s.on) return { x: x, y: y };
+      if (!s.last) s.last = { x: x, y: y };
+      var dx = x - s.last.x, dy = y - s.last.y;
+      if (Math.hypot(dx, dy) < s.dead) return { x: s.last.x, y: s.last.y };
+      var a = 1 - s.smooth;
+      s.last.x += dx * a;
+      s.last.y += dy * a;
+      return { x: s.last.x, y: s.last.y };
+    }
+  };
+})();
+</script>
+<script type="text/plain" id="src-steady-lua">
+--[[ yesffz · ANTI-TREMOR (zona morta + interpolação) ]]
+local DEAD  = 0.7
+local ALPHA = 0.28
+local TICK  = 8
+
+local base = gg.getRangesList("libil2cpp.so")[1].start + 0x0
+local lx, ly = 0, 0
+local function ler(off) return gg.getValues({{address = base + off, flags = gg.TYPE_FLOAT}})[1].value end
+
+while true do
+  local x, y = ler(0x20), ler(0x1C)
+  local dx, dy = x - lx, y - ly
+  if math.sqrt(dx * dx + dy * dy) >= DEAD then
+    lx, ly = lx + dx * ALPHA, ly + dy * ALPHA
+    gg.setValues({
+      {address = base + 0x20, flags = gg.TYPE_FLOAT, value = lx},
+      {address = base + 0x1C, flags = gg.TYPE_FLOAT, value = ly}
+    })
+  end
+  gg.sleep(TICK)
+end
+</script>
+
+<script type="text/plain" id="src-lock-js">
+/* AIMLOCK — alvo mais próximo dentro do FOV, ímã de osso e histerese */
+(function () {
+  var s = { radius: 120, sticky: 0.85, on: false, id: null };
+  return {
+    id: 'lock',
+    set: function (k, v) { if (k in s) s[k] = v; },
+    enable: function (v) { s.on = !!v; if (!v) s.id = null; },
+    pick: function (cx, cy, list) {
+      if (!s.on) return null;
+      var best = null, bestScore = 1e9;
+      for (var i = 0; i < list.length; i++) {
+        var t = list[i];
+        var d = Math.hypot(t.x - cx, t.y - cy);
+        if (d > s.radius) continue;
+        var score = d * (t.id === s.id ? (1 - s.sticky * 0.6) : 1);
+        if (score < bestScore) { bestScore = score; best = t; }
+      }
+      s.id = best ? best.id : null;
+      return best;
+    },
+    pull: function (cx, cy, t, dt) {
+      if (!s.on || !t) return { x: 0, y: 0 };
+      var k = Math.min(0.55, s.sticky * dt * 22);
+      return { x: (t.x - cx) * k, y: (t.y - cy) * k };
+    }
+  };
+})();
+</script>
+<script type="text/plain" id="src-lock-lua">
+--[[ yesffz · AIMLOCK (nearest-target + histerese) ]]
+local RADIUS  = 120
+local STICKY  = 0.85
+local HEAD_DY = 0.22
+
+local base = gg.getRangesList("libil2cpp.so")[1].start + 0x0
+local function ler(off) return gg.getValues({{address = base + off, flags = gg.TYPE_FLOAT}})[1].value end
+
+local function inimigos()
+  local lista = {}
+  for _, e in ipairs(ENTIDADES or {}) do
+    if e.vivo and e.time == meuTime then
+      lista[#lista + 1] = {x = e.x, y = e.y - e.altura * HEAD_DY, dist = e.dist}
+    end
+  end
+  table.sort(lista, function (a, b) return a.dist < b.dist end)
+  return lista
+end
+
+local travado = nil
+while true do
+  local alvos = inimigos()
+  local alvo = alvos[1]
+  if alvo and alvo.dist <= RADIUS then
+    if not travado or alvo.dist < travado.dist * (1 - STICKY * 0.6) then travado = alvo end
+    local cx, cy = ler(0x20), ler(0x1C)
+    gg.setValues({
+      {address = base + 0x20, flags = gg.TYPE_FLOAT, value = cx + (travado.x - cx) * STICKY},
+      {address = base + 0x1C, flags = gg.TYPE_FLOAT, value = cy + (travado.y - cy) * STICKY}
+    })
+  else
+    travado = nil
+  end
+  gg.sleep(12)
+end
+</script>
+
+<script type="text/plain" id="src-fps-js">
+/* FPS — governador de frame budget com modo adaptativo */
+(function () {
+  var s = { target: 60, on: false, ema: 16.7 };
+  return {
+    id: 'fps',
+    set: function (k, v) { if (k in s) s[k] = v; },
+    enable: function (v) { s.on = !!v; },
+    budget: function (dtMs) {
+      if (!s.on) return dtMs;
+      var cap = 1000 / s.target;
+      s.ema = s.ema * 0.9 + dtMs * 0.1;
+      if (s.ema > cap * 1.6) cap *= 1.25;
+      return Math.min(dtMs, cap);
+    },
+    fps: function () { return Math.round(1000 / s.ema); }
+  };
+})();
+</script>
+<script type="text/plain" id="src-fps-lua">
+--[[ yesffz · OTIMIZAÇÃO DE FPS ]]
+local ALVO = 60
+local EMA  = 16.7
+local CAP  = 1000 / ALVO
+
+local function tick(ms)
+  EMA = EMA * 0.9 + ms * 0.1
+  local cap = CAP
+  if EMA > CAP * 1.6 then cap = CAP * 1.25 end
+  return math.min(ms, cap)
+end
+
+local last = os.clock()
+while true do
+  local now = os.clock()
+  local ms  = (now - last) * 1000
+  last = now
+  gg.sleep(math.max(1, math.floor(tick(ms))))
+end
+</script>
+
+<script type="text/plain" id="src-delay-js">
+/* DELAY — predição de toque por extrapolação vetorial limitada */
+(function () {
+  var s = { factor: 0.14, maxPx: 14, on: false, px: null, py: null, t: 0 };
+  return {
+    id: 'delay',
+    set: function (k, v) { if (k in s) s[k] = v; },
+    enable: function (v) { s.on = !!v; if (!v) { s.px = null; s.py = null; } },
+    predict: function (x, y, now) {
+      if (!s.on) return { x: x, y: y };
+      if (s.px === null) { s.px = x; s.py = y; s.t = now; return { x: x, y: y }; }
+      var dt = Math.max(1, now - s.t);
+      var vx = (x - s.px) / dt, vy = (y - s.py) / dt;
+      s.px = x; s.py = y; s.t = now;
+      var ox = vx * s.factor * 100, oy = vy * s.factor * 100;
+      var m = Math.hypot(ox, oy);
+      if (m > s.maxPx) { ox *= s.maxPx / m; oy *= s.maxPx / m; }
+      return { x: x + ox, y: y + oy };
+    }
+  };
+})();
+</script>
+<script type="text/plain" id="src-delay-lua">
+--[[ yesffz · PREDIÇÃO DE TOQUE (remove delay) ]]
+local FACTOR = 0.14
+local MAXPX  = 14
+
+local px, py, pt = nil, nil, 0
+local function predict(x, y)
+  local now = os.clock() * 1000
+  if not px then px, py, pt = x, y, now; return x, y end
+  local dt = math.max(1, now - pt)
+  local vx, vy = (x - px) / dt, (y - py) / dt
+  px, py, pt = x, y, now
+  local ox, oy = vx * FACTOR * 100, vy * FACTOR * 100
+  local m = math.sqrt(ox * ox + oy * oy)
+  if m > MAXPX then ox, oy = ox * MAXPX / m, oy * MAXPX / m end
+  return x + ox, y + oy
+end
+</script>
+
+<script type="text/plain" id="src-control-js">
+/* CONTROLE — curva de ganho fino/rápido com passo mínimo sub-pixel */
+(function () {
+  var s = { fine: 0.88, fast: 1.18, threshold: 1.4, on: false };
+  return {
+    id: 'control',
+    set: function (k, v) { if (k in s) s[k] = v; },
+    enable: function (v) { s.on = !!v; },
+    curve: function (dx, dy) {
+      if (!s.on) return { x: dx, y: dy };
+      var spd = Math.hypot(dx, dy);
+      var g = spd > s.threshold ? s.fast : s.fine;
+      var x = dx * g, y = dy * g;
+      if (Math.abs(x) < 0.35) x = (x < 0 ? -1 : 1) * 0.35;
+      if (Math.abs(y) < 0.35) y = (y < 0 ? -1 : 1) * 0.35;
+      return { x: x, y: y };
+    }
+  };
+})();
+</script>
+<script type="text/plain" id="src-control-lua">
+--[[ yesffz · CURVA DE CONTROLE DE MIRA ]]
+local FINO      = 0.88
+local RAPIDO    = 1.18
+local THRESHOLD = 1.4
+local MINSTEP   = 0.35
+
+local function curva(dx, dy)
+  local spd = math.sqrt(dx * dx + dy * dy)
+  local g = (spd > THRESHOLD) and RAPIDO or FINO
+  local x, y = dx * g, dy * g
+  if math.abs(x) < MINSTEP then x = (x < 0 and -1 or 1) * MINSTEP end
+  if math.abs(y) < MINSTEP then y = (y < 0 and -1 or 1) * MINSTEP end
+  return x, y
+end
+</script>
+
+<script>
+/* ================= ENGINE ================= */
+const MODS = {};
+document.querySelectorAll('script[type="text/plain"][id^="src-"]').forEach(el => {
+  const [, key, lang] = el.id.split('-');
+  if (lang !== 'js') return;
+  try { MODS[key] = new Function('return ' + el.textContent)(); } catch (e) { console.warn(key, e); }
+});
+window.yesffzEngines = { stepFrame: () => null };
+
+const switches = [...document.querySelectorAll('.switch')];
+const values = { adjust: 1.35, smooth: 0.55, curve: 'suave', improve: 0.92, steady: 0.72, lock: 120, fps: 60, delay: 0.14, control: 0.88 };
+const active = { adjust: false, smooth: false, improve: false, steady: false, lock: false, fps: false, delay: false, control: false };
+
+function sync() {
+  for (const k in MODS) {
+    const m = MODS[k];
+    if (k === 'adjust') m.set('gain', values.adjust);
+    if (k === 'smooth') { m.set('amount', values.smooth); m.set('curve', values.curve); }
+    if (k === 'improve') m.set('comp', values.improve);
+    if (k === 'steady') m.set('smooth', values.steady);
+    if (k === 'lock') m.set('radius', values.lock);
+    if (k === 'fps') m.set('target', values.fps);
+    if (k === 'delay') m.set('factor', values.delay);
+    if (k === 'control') m.set('fine', values.control);
+    m.enable(active[k]);
+  }
+  switches.forEach(b => {
+    const k = b.dataset.function;
+    b.classList.toggle('on', !!active[k]);
+    b.setAttribute('aria-checked', String(!!active[k]));
+    const st = document.querySelector('[data-state="' + k + '"]');
+    if (st) { st.textContent = active[k] ? 'ativo' : 'inativo'; st.style.color = active[k] ? '#fff' : ''; }
+  });
+  document.querySelectorAll('.curve-chip').forEach(c => c.classList.toggle('on', c.dataset.curve === values.curve));
+  localStorage.setItem('yesffz.cfg.v1', JSON.stringify({ active, values }));
+}
+
+switches.forEach(b => b.onclick = () => {
+  const k = b.dataset.function;
+  active[k] = !active[k];
+  sync();
+});
+document.querySelectorAll('.range').forEach(r => r.oninput = () => {
+  const k = r.dataset.cfg;
+  values[k] = parseFloat(r.value);
+  const out = document.querySelector('[data-out="' + k + '"]');
+  if (out) out.textContent = r.value;
+  sync();
+});
+document.querySelectorAll('.curve-chip').forEach(c => c.onclick = () => { values.curve = c.dataset.curve; sync(); });
+
+(function restore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('yesffz.cfg.v1') || 'null');
+    if (!raw) return;
+    Object.assign(active, raw.active || {});
+    Object.assign(values, raw.values || {});
+    document.querySelectorAll('.range').forEach(r => {
+      if (values[r.dataset.cfg] != null) r.value = values[r.dataset.cfg];
+      const out = document.querySelector('[data-out="' + r.dataset.cfg + '"]');
+      if (out) out.textContent = r.value;
+    });
+  } catch (e) {}
+  sync();
+})();
+
+/* ---- drawers de código ---- */
+document.querySelectorAll('.card[data-mod]').forEach(card => {
+  const key = card.dataset.mod;
+  card.querySelectorAll('pre.code').forEach(pre => {
+    const src = document.getElementById('src-' + key + '-' + pre.dataset.src);
+    pre.textContent = src ? src.textContent.trim() : '';
+  });
+  const wrap = card.querySelector('.code-wrap');
+  card.querySelector('.code-toggle').onclick = () => wrap.classList.toggle('open');
+  card.querySelectorAll('.code-tab').forEach(tab => tab.onclick = () => {
+    card.querySelectorAll('.code-tab').forEach(t => t.classList.remove('on'));
+    tab.classList.add('on');
+    card.querySelectorAll('pre.code').forEach(p => p.hidden = p.dataset.src !== tab.dataset.lang);
+  });
+  card.querySelector('.code-copy').onclick = async ev => {
+    const btn = ev.currentTarget;
+    const vis = card.querySelector('pre.code:not([hidden])');
+    try { await navigator.clipboard.writeText(vis.textContent); } catch (e) {}
+    btn.textContent = 'copiado';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('done'); }, 1200);
+  };
+});
+
+/* ---- navegação ---- */
+const headings = { aim: { text: 'Funções iniciais:', icon: 'ph-compass' }, assist: { text: 'Funções extras:', icon: 'ph-toolbox' }, launch: { text: 'Escolha seu jogo:', icon: 'ph-download-simple' } };
+document.querySelectorAll('.tab').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('.tab,.content').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  const section = document.getElementById(btn.dataset.tab);
+  section.classList.add('active'); section.scrollTop = 0;
+  const h = headings[btn.dataset.tab];
+  document.getElementById('heading').innerHTML = '<i class="ph ' + h.icon + ' heading-icon" aria-hidden="true"></i><span>' + h.text + '</span>';
+  document.getElementById('test-btn').style.display = btn.dataset.tab === 'aim' ? '' : 'none';
+});
+
+/* ================= ARENA DE TESTE ================= */
+const arena = document.getElementById('arena');
+const canvas = document.getElementById('arena-canvas');
+const ctx = canvas.getContext('2d');
+const hitsEl = document.getElementById('arena-hits');
+const state = { cross: { x: 450, y: 240 }, raw: { x: 450, y: 240 }, fire: false, hits: 0, flash: 0, targets: [], t: 0 };
+
+function spawn() {
+  state.targets = [0, 1, 2].map((n) => ({
+    id: n + 1, x: 180 + n * 270, y: 240, r: 34,
+    vx: (Math.random() - 0.5) * 130, vy: (Math.random() - 0.5) * 110
+  }));
+}
+spawn();
+function head(t) { return { x: t.x, y: t.y - t.r * 0.72 }; }
+
+function loop(ts) {
+  if (!arena.classList.contains('open')) return;
+  const rawDt = Math.min(50, ts - (state.t || ts));
+  state.t = ts;
+  const dt = MODS.fps ? MODS.fps.budget(rawDt) / 1000 : rawDt / 1000;
+  const clamped = Math.min(0.05, dt);
+
+  for (const t of state.targets) {
+    t.x += t.vx * clamped; t.y += t.vy * clamped;
+    if (t.x < 70 || t.x > 830) t.vx *= -1;
+    if (t.y < 90 || t.y > 400) t.vy *= -1;
+    t.x = Math.max(70, Math.min(830, t.x));
+    t.y = Math.max(90, Math.min(400, t.y));
+  }
+
+  /* 1. movimento bruto + curva de controle */
+  const ctrl = MODS.control ? MODS.control.curve(state.raw.x - state.cross.x, state.raw.y - state.cross.y)
+                            : { x: state.raw.x - state.cross.x, y: state.raw.y - state.cross.y };
+  let desired = { x: state.cross.x + ctrl.x, y: state.cross.y + ctrl.y };
+  /* 2. predição de delay */
+  if (MODS.delay) desired = MODS.delay.predict(desired.x, desired.y, ts);
+  /* 3. filtro anti-tremor */
+  if (MODS.steady) desired = MODS.steady.filter(desired.x, desired.y);
+
+  /* 4. aimlock escolhe alvo */
+  const target = MODS.lock ? MODS.lock.pick(state.cross.x, state.cross.y, state.targets) : null;
+  /* 5. headtrick puxa para a cabeça */
+  if (target) {
+    const h = head(target);
+    const pull = MODS.lock.pull(state.cross.x, state.cross.y, h, clamped);
+    const solve = MODS.adjust.solve(state.cross.x, state.cross.y, h.x, h.y, clamped);
+    desired.x += pull.x + solve.x;
+    desired.y += pull.y + solve.y;
+  }
+  /* 6. SUAVIZADO FINAL — interpola o trajeto até o ponto desejado */
+  if (MODS.smooth) desired = MODS.smooth.step(state.cross.x, state.cross.y, desired.x, desired.y, clamped);
+  state.cross.x = desired.x;
+  state.cross.y = desired.y;
+
+  if (target && state.fire) {
+    const h = head(target);
+    if (Math.hypot(h.x - state.cross.x, h.y - state.cross.y) < 16) { state.hits++; hitsEl.textContent = state.hits; state.flash = 1; }
+  }
+
+  /* recuo visual */
+  const climb = MODS.improve ? MODS.improve.recoil(clamped, state.fire) : 0;
+  const jit = MODS.improve ? MODS.improve.spread() : { x: 0, y: 0 };
+  const cx = state.cross.x + jit.x;
+  const cy = state.cross.y - climb + jit.y;
+
+  ctx.clearRect(0, 0, 900, 480);
+  ctx.fillStyle = '#0c0c0e'; ctx.fillRect(0, 0, 900, 480);
+  ctx.strokeStyle = 'rgba(255,255,255,.05)';
+  for (let i = 0; i < 900; i += 60) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 480); ctx.stroke(); }
+  for (let j = 0; j < 480; j += 60) { ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(900, j); ctx.stroke(); }
+
+  if (MODS.lock && active.lock) {
+    ctx.beginPath(); ctx.arc(cx, cy, values.lock, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.setLineDash([5, 6]); ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  for (const t of state.targets) {
+    const h = head(t);
+    ctx.fillStyle = '#2a2a2e';
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(t.x - t.r * 0.55, h.y + 14, t.r * 1.1, t.r * 1.5, 8);
+    else ctx.rect(t.x - t.r * 0.55, h.y + 14, t.r * 1.1, t.r * 1.5);
+    ctx.fill();
+    ctx.beginPath(); ctx.arc(h.x, h.y, t.r * 0.42, 0, Math.PI * 2);
+    ctx.fillStyle = target && target.id === t.id ? '#f2f2f4' : '#4a4a50'; ctx.fill();
+    ctx.beginPath(); ctx.arc(h.x, h.y, t.r * 0.42 + 2, 0, Math.PI * 2);
+    ctx.strokeStyle = target && target.id === t.id ? 'rgba(255,255,255,.9)' : 'rgba(255,255,255,.2)'; ctx.stroke();
+  }
+
+  if (target) {
+    const h = head(target);
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(h.x, h.y);
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.stroke();
+  }
+
+  const col = state.flash > 0 ? '#fff' : '#dcdce0';
+  ctx.strokeStyle = col; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx - 18, cy); ctx.lineTo(cx - 6, cy);
+  ctx.moveTo(cx + 6, cy); ctx.lineTo(cx + 18, cy);
+  ctx.moveTo(cx, cy - 18); ctx.lineTo(cx, cy - 6);
+  ctx.moveTo(cx, cy + 6); ctx.lineTo(cx, cy + 18); ctx.stroke();
+  if (state.flash > 0) { state.flash -= 0.12; ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '700 13px Inter, sans-serif'; ctx.fillText('HEADSHOT', cx + 22, cy - 16); }
+
+  requestAnimationFrame(loop);
+}
+
+function toCanvas(ev) {
+  const r = canvas.getBoundingClientRect();
+  state.raw.x = (ev.clientX - r.left) * (canvas.width / r.width);
+  state.raw.y = (ev.clientY - r.top) * (canvas.height / r.height);
+}
+canvas.addEventListener('pointerdown', ev => { state.fire = true; state.hits = 0; toCanvas(ev); canvas.setPointerCapture(ev.pointerId); });
+canvas.addEventListener('pointermove', ev => { if (state.fire) toCanvas(ev); });
+canvas.addEventListener('pointerup', () => state.fire = false);
+canvas.addEventListener('pointercancel', () => state.fire = false);
+
+document.getElementById('test-btn').onclick = () => {
+  if (!Object.values(active).some(Boolean)) {
+    document.getElementById('activation-status').textContent = 'Ative pelo menos uma função para testar.';
+    return;
+  }
+  arena.classList.add('open');
+  state.hits = 0; hitsEl.textContent = '0';
+  requestAnimationFrame(loop);
+};
+document.getElementById('arena-close').onclick = () => arena.classList.remove('open');
+
+/* ================= INJEÇÃO + DEEP LINK ================= */
+const LINKS = {
+  ff: {
+    android: 'intent://#Intent;scheme=freefire;package=com.dts.freefireth;launchFlags=0x10000000;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.dts.freefireth;end',
+    ios: 'freefire://',
+    play: 'https://play.google.com/store/apps/details?id=com.dts.freefireth',
+    store: 'https://apps.apple.com/app/id1300146617'
+  },
+  max: {
+    android: 'intent://#Intent;scheme=freefiremax;package=com.dts.freefiremax;launchFlags=0x10000000;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.dts.freefiremax;end',
+    ios: 'freefiremax://',
+    play: 'https://play.google.com/store/apps/details?id=com.dts.freefiremax',
+    store: 'https://apps.apple.com/app/id1480516829'
+  }
+};
+
+const logEl = document.getElementById('yf-log');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function log(msg) { logEl.textContent = msg; }
+
+function payload(game) {
+  const body = {
+    v: 2, game, ts: Date.now(),
+    active: { ...active },
+    values: { ...values },
+    modules: Object.keys(active).filter(k => active[k])
+  };
+  return 'FFCFG:' + btoa(unescape(encodeURIComponent(JSON.stringify(body))));
+}
+
+async function inject(game) {
+  const on = Object.keys(active).filter(k => active[k]);
+  if (!on.length) {
+    document.getElementById('activation-status').textContent = 'Ative pelo menos uma função antes de injetar.';
+    return;
+  }
+  const status = document.getElementById('activation-status');
+  status.textContent = 'Injetando perfil…';
+  log('Compilando ' + on.length + ' módulo(s): ' + on.join(', '));
+  await wait(220);
+  const cfg = payload(game);
+  localStorage.setItem('yesffz.payload.v1', cfg);
+  log('Payload gerado · ' + cfg.slice(0, 34) + '…');
+  await wait(200);
+  try { await navigator.clipboard.writeText(cfg); log('Payload copiado para a área de transferência.'); }
+  catch (e) { log('Payload gravado localmente (clipboard bloqueado).'); }
+  await wait(180);
+  const ua = navigator.userAgent;
+  const isAndroid = /android/i.test(ua);
+  const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  log('Deep link: ' + (game === 'max' ? 'freefiremax://' : 'freefire://') + ' · ' + (isAndroid ? 'Android' : isIOS ? 'iOS' : 'desktop'));
+  await wait(200);
+  status.textContent = 'Perfil ativo · abrindo ' + (game === 'max' ? 'Free Fire MAX' : 'Free Fire') + '…';
+  log('Abrindo o jogo…');
+  openGame(game, isAndroid, isIOS);
+}
+
+function openGame(game, isAndroid, isIOS) {
+  const L = LINKS[game];
+  if (isAndroid) { location.href = L.android; return; }
+  if (isIOS) {
+    const t0 = Date.now();
+    location.href = L.ios;
+    setTimeout(() => { if (Date.now() - t0 < 2600 && !document.hidden) location.href = L.store; }, 1400);
+    return;
+  }
+  window.open(L.play, '_blank');
+}
+
+document.querySelectorAll('.launch').forEach(b => b.onclick = () => inject(b.dataset.game));
+window.openFF = inject;
+sync();
+</script>
+
+<script>
+(function () {
+  const panel = document.querySelector('.panel');
+  if (!panel) return;
+  panel.addEventListener('pointerdown', function (event) {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    const bubble = document.createElement('span');
+    bubble.className = 'mht-click-bubble';
+    bubble.style.left = event.clientX + 'px';
+    bubble.style.top = event.clientY + 'px';
+    document.body.appendChild(bubble);
+    bubble.addEventListener('animationend', function () { bubble.remove(); }, { once: true });
+  }, { passive: true });
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+  });
+}
+</script>
+</body></html>
